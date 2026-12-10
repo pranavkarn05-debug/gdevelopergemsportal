@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gdeveloper — Company & Domain Management Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Smooth Fade Animation */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Toast Slide Animation */
+    .toast-enter {
+      animation: toastSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes toastSlide {
+      from {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ========================================================= -->
+  <!-- 1. AUTHENTICATION / EMAIL & ROLE LOGIN SCREEN             -->
+  <!-- ========================================================= -->
+  <div id="auth-screen" class="min-h-screen flex flex-col lg:flex-row bg-slate-950 text-white">
+    <!-- Left Branding Panel -->
+    <div class="lg:w-5/12 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-8 sm:p-12 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800 relative overflow-hidden">
+      <!-- Subtle Ambient Glow -->
+      <div class="absolute -top-24 -left-24 w-72 h-72 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-10 right-10 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <div class="flex items-center gap-3 mb-10">
+          <div class="w-11 h-11 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-600/30 text-white font-bold text-xl">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <div>
+            <span class="text-2xl font-extrabold tracking-tight text-white">gdeveloper</span>
+            <span class="block text-xs text-indigo-300 font-medium tracking-wider uppercase">Enterprise Web &amp; Domain Suite</span>
+          </div>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight text-white mb-4">
+          Unified Web Agency &amp; Domain Operations.
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-md">
+          Sign in with your Email or ID to manage website templates, provision custom domains in INR (₹), coordinate staff workflows, and collaborate directly with clients.
+        </p>
+
+        <!-- Role Architecture Summary -->
+        <div class="mt-10 space-y-4">
+          <div class="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-xl p-3.5">
+            <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-shield-halved text-sm"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-white">Admin Command Center</h3>
+              <p class="text-xs text-slate-400">Sign in via <span class="font-mono text-indigo-300">admin@gdeveloper.in</span> or Admin ID to control catalog, staff &amp; revenue.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-xl p-3.5">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-headset text-sm"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-white">Staff Fulfillment Desk</h3>
+              <p class="text-xs text-slate-400">Sign in via official staff email (<span class="font-mono text-emerald-300">@gdeveloper.in</span>) or Staff ID to fulfill orders.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-xl p-3.5">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-envelope-circle-check text-sm"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-white">Customer Email Account</h3>
+              <p class="text-xs text-slate-400">Log in with your email &amp; password or register a new account to purchase domains in ₹.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 mt-10 pt-6 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+        <span>© 2026 gdeveloper Technologies</span>
+        <button onclick="resetDemoData()" class="text-indigo-400 hover:text-indigo-300 underline transition cursor-pointer">
+          Reset Demo Data
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Login Form Panel -->
+    <div class="lg:w-7/12 flex items-center justify-center p-6 sm:p-12 bg-slate-50 text-slate-900">
+      <div class="w-full max-w-md bg-white rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-200/80 p-6 sm:p-8 fade-in">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-slate-900">Sign in to gdeveloper</h2>
+          <p class="text-sm text-slate-500 mt-1">Choose your portal role and sign in with your Email or ID</p>
+        </div>
+
+        <!-- Role Switcher Tabs (Customer Default or Switchable) -->
+        <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1.5 rounded-xl mb-6" role="tablist">
+          <button type="button" id="tab-customer" onclick="switchLoginRole('customer')"
+            class="role-tab py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-white text-indigo-600 shadow-sm cursor-pointer">
+            <i class="fa-solid fa-user"></i> Customer
+          </button>
+          <button type="button" id="tab-staff" onclick="switchLoginRole('staff')"
+            class="role-tab py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
+            <i class="fa-solid fa-id-badge"></i> Staff
+          </button>
+          <button type="button" id="tab-admin" onclick="switchLoginRole('admin')"
+            class="role-tab py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
+            <i class="fa-solid fa-user-shield"></i> Admin
+          </button>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- CUSTOMER EMAIL LOGIN & REGISTRATION PANEL             -->
+        <!-- ===================================================== -->
+        <div id="panel-auth-customer" class="space-y-4">
+          <!-- Sign In vs Sign Up Sub-Switcher -->
+          <div class="flex border-b border-slate-200 mb-4">
+            <button type="button" id="cust-auth-tab-signin" onclick="switchCustomerAuthMode('signin')"
+              class="flex-1 pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-indigo-600 text-indigo-600 transition cursor-pointer">
+              <i class="fa-solid fa-envelope mr-1.5"></i>Email Login
+            </button>
+            <button type="button" id="cust-auth-tab-signup" onclick="switchCustomerAuthMode('signup')"
+              class="flex-1 pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition cursor-pointer">
+              <i class="fa-solid fa-user-plus mr-1.5"></i>Create Account
+            </button>
+          </div>
+
+          <!-- Customer Sign In Form -->
+          <form id="form-customer-signin" onsubmit="handleCustomerEmailLogin(event)" class="space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="cust-login-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                  Email Address
+                </label>
+                <button type="button" onclick="autofillCustomerLogin()"
+                  class="text-xs font-medium text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-0.5 rounded-md transition cursor-pointer">
+                  <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Demo Email Fill
+                </button>
+              </div>
+              <div class="relative">
+                <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="email" id="cust-login-email" required placeholder="aarav.sharma@techcorp.in"
+                  class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="cust-login-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                Password
+              </label>
+              <div class="relative">
+                <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="password" id="cust-login-password" required placeholder="Enter your password"
+                  class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm transition" />
+                <button type="button" onclick="togglePasswordVisibility('cust-login-password', this)"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+                  <i class="fa-regular fa-eye text-sm"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Demo Customer Account Helper -->
+            <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-amber-900">Registered Demo Account</p>
+                <p class="text-[11px] text-amber-700 font-mono">aarav.sharma@techcorp.in • customer123</p>
+              </div>
+              <button type="button" onclick="autofillCustomerLogin()"
+                class="text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-lg transition cursor-pointer">
+                Fill
+              </button>
+            </div>
+
+            <button type="submit"
+              class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>Sign In with Email</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <!-- Customer Registration (Sign Up) Form -->
+          <form id="form-customer-signup" onsubmit="handleCustomerSignup(event)" class="space-y-3.5 hidden">
+            <div>
+              <label for="cust-reg-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                Full Name
+              </label>
+              <input type="text" id="cust-reg-name" required placeholder="e.g., Ananya Verma"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm transition" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="cust-reg-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                  Email Address
+                </label>
+                <input type="email" id="cust-reg-email" required placeholder="ananya@brand.in"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm transition" />
+              </div>
+              <div>
+                <label for="cust-reg-phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                  Phone Number
+                </label>
+                <input type="tel" id="cust-reg-phone" required placeholder="+91 98765 11223"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="cust-reg-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                Create Password
+              </label>
+              <input type="password" id="cust-reg-password" required minlength="6" placeholder="Minimum 6 characters"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm transition" />
+            </div>
+
+            <button type="submit"
+              class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-user-check"></i>
+              <span>Register &amp; Enter Marketplace</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- STAFF EMAIL / ID LOGIN FORM                           -->
+        <!-- ===================================================== -->
+        <form id="form-staff" onsubmit="handleStaffLogin(event)" class="space-y-4 hidden">
+          <div>
+            <label for="staff-identifier" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Official Email or Staff ID
+            </label>
+            <div class="relative">
+              <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input type="text" id="staff-identifier" required placeholder="rohan@gdeveloper.in or STF-101"
+                class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="staff-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Staff Password
+            </label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input type="password" id="staff-password" required placeholder="Enter staff password (default: staff123)"
+                class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm transition" />
+              <button type="button" onclick="togglePasswordVisibility('staff-password', this)"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+                <i class="fa-regular fa-eye text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Pick Active Staff Helper -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">
+              Quick Fill (Active Staff Email &amp; Password)
+            </p>
+            <div id="staff-quick-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>Sign In to Staff Portal</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <!-- ===================================================== -->
+        <!-- ADMIN EMAIL / ID LOGIN FORM                           -->
+        <!-- ===================================================== -->
+        <form id="form-admin" onsubmit="handleAdminLogin(event)" class="space-y-4 hidden">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="admin-userid" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                Admin Email or User ID
+              </label>
+              <button type="button" onclick="autofillAdmin()"
+                class="text-xs font-medium text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-0.5 rounded-md transition cursor-pointer">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Auto-fill Credentials
+              </button>
+            </div>
+            <div class="relative">
+              <i class="fa-solid fa-shield-halved absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input type="text" id="admin-userid" required placeholder="admin@gdeveloper.in or srv_123_11_gdeveloper_09"
+                class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm font-mono transition" />
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1 font-mono">Email: admin@gdeveloper.in | ID: srv_123_11_gdeveloper_09</p>
+          </div>
+
+          <div>
+            <label for="admin-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Admin Password
+            </label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input type="password" id="admin-password" required placeholder="Enter password (e.g. admin123)"
+                class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm transition" />
+              <button type="button" onclick="togglePasswordVisibility('admin-password', this)"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+                <i class="fa-regular fa-eye text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>Access Admin Dashboard</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. MAIN WORKSPACE SHELL (VISIBLE AFTER LOGIN)             -->
+  <!-- ========================================================= -->
+  <div id="workspace-shell" class="hidden min-h-screen flex flex-col">
+    <!-- Top Sticky Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-sm">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg font-extrabold tracking-tight text-slate-900">gdeveloper</span>
+            <span id="nav-role-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wide">
+              Role
+            </span>
+          </div>
+        </div>
+
+        <!-- User Info & Switch Role / Logout -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div class="hidden sm:block text-right">
+            <p id="nav-user-name" class="text-sm font-semibold text-slate-800 leading-none">User Name</p>
+            <p id="nav-user-meta" class="text-xs text-slate-500 mt-1 font-mono">Email / ID</p>
+          </div>
+          <button onclick="logout()"
+            class="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-rose-200 bg-slate-50 hover:bg-rose-50 text-slate-700 hover:text-rose-600 text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Switch Role / Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+      <!-- ===================================================== -->
+      <!-- PORTAL A: ADMIN DASHBOARD                             -->
+      <!-- ===================================================== -->
+      <section id="admin-portal" class="hidden space-y-8 fade-in">
+        <!-- Header Banner -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Admin Command Center</h1>
+            <p class="text-sm text-slate-500 mt-1">Manage website inventory, domain pricing, staff roster &amp; login credentials, and agency orders.</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="openWebsiteModal()"
+              class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm shadow-indigo-600/20 transition flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-plus"></i> Add Website &amp; Domain
+            </button>
+            <button onclick="openStaffModal()"
+              class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-user-plus"></i> Add Staff Member
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Websites &amp; Domains</span>
+              <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <i class="fa-solid fa-globe"></i>
+              </div>
+            </div>
+            <p id="stat-total-websites" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">0</p>
+            <p class="text-xs text-slate-500 mt-1">Available packages in catalog</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Orders</span>
+              <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                <i class="fa-solid fa-bag-shopping"></i>
+              </div>
+            </div>
+            <p id="stat-total-orders" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">0</p>
+            <p id="stat-active-orders-sub" class="text-xs text-emerald-600 font-medium mt-1">0 active in pipeline</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Staff Members</span>
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <i class="fa-solid fa-users-gear"></i>
+              </div>
+            </div>
+            <p id="stat-total-staff" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">0</p>
+            <p class="text-xs text-slate-500 mt-1">Authorized agency team</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Gross Revenue</span>
+              <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+              </div>
+            </div>
+            <p id="stat-total-revenue" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">₹0</p>
+            <p class="text-xs text-slate-500 mt-1">Total domain &amp; web sales</p>
+          </div>
+        </div>
+
+        <!-- Admin Navigation Sub-Tabs -->
+        <div class="border-b border-slate-200 flex gap-6 overflow-x-auto">
+          <button onclick="switchAdminTab('websites')" id="admin-subtab-websites"
+            class="admin-subtab pb-3 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap cursor-pointer">
+            <i class="fa-solid fa-layer-group mr-1.5"></i>Websites &amp; Domains
+          </button>
+          <button onclick="switchAdminTab('staff')" id="admin-subtab-staff"
+            class="admin-subtab pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap cursor-pointer">
+            <i class="fa-solid fa-id-card-clip mr-1.5"></i>Staff Management (CRUD)
+          </button>
+          <button onclick="switchAdminTab('orders')" id="admin-subtab-orders"
+            class="admin-subtab pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap cursor-pointer">
+            <i class="fa-solid fa-receipt mr-1.5"></i>All Customer Orders
+          </button>
+        </div>
+
+        <!-- Admin Tab 1: Websites & Domains -->
+        <div id="admin-panel-websites" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="admin-websites-grid"></div>
+        </div>
+
+        <!-- Admin Tab 2: Staff Management -->
+        <div id="admin-panel-staff" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Agency Staff Directory</h3>
+                <p class="text-xs text-slate-500">Staff members added here can immediately sign in via their Email or Staff ID.</p>
+              </div>
+              <button onclick="openStaffModal()"
+                class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition inline-flex items-center gap-1.5 self-start sm:self-auto cursor-pointer">
+                <i class="fa-solid fa-plus"></i> New Staff
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <th class="py-3.5 px-6">Staff ID</th>
+                    <th class="py-3.5 px-6">Name &amp; Designation</th>
+                    <th class="py-3.5 px-6">Email Login &amp; Phone</th>
+                    <th class="py-3.5 px-6 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-staff-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 3: All Orders Overview -->
+        <div id="admin-panel-orders" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200">
+              <h3 class="text-base font-bold text-slate-900">Platform-Wide Customer Orders</h3>
+              <p class="text-xs text-slate-500">Live overview of all domains and website packages purchased by customers.</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <th class="py-3.5 px-6">Order ID</th>
+                    <th class="py-3.5 px-6">Customer</th>
+                    <th class="py-3.5 px-6">Website &amp; Domain</th>
+                    <th class="py-3.5 px-6">Amount</th>
+                    <th class="py-3.5 px-6">Status</th>
+                    <th class="py-3.5 px-6">Date</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- PORTAL B: STAFF FULFILLMENT & SUPPORT PORTAL          -->
+      <!-- ===================================================== -->
+      <section id="staff-portal" class="hidden space-y-6 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Staff Order &amp; Support Desk</h1>
+            <p class="text-sm text-slate-500 mt-1">Verify customer domain purchases, update provisioning status, and message clients.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="staff-status-filter" onchange="renderStaffOrders()"
+              class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-700 outline-none focus:border-emerald-600">
+              <option value="ALL">All Orders</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Domain Configured">Domain Configured</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Staff Quick Metrics -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="text-xs font-semibold text-slate-500 uppercase">Total Queue</span>
+            <p id="staff-stat-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="text-xs font-semibold text-amber-600 uppercase">Pending Review</span>
+            <p id="staff-stat-pending" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="text-xs font-semibold text-indigo-600 uppercase">In Progress</span>
+            <p id="staff-stat-progress" class="text-2xl font-extrabold text-indigo-600 mt-1">0</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="text-xs font-semibold text-emerald-600 uppercase">Completed</span>
+            <p id="staff-stat-completed" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Orders List for Staff -->
+        <div id="staff-orders-list" class="grid grid-cols-1 gap-4"></div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- PORTAL C: CUSTOMER MARKETPLACE & MY DOMAINS           -->
+      <!-- ===================================================== -->
+      <section id="customer-portal" class="hidden space-y-8 fade-in">
+        <!-- Customer Header & Sub-Tabs -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Website &amp; Domain Marketplace</h1>
+            <p class="text-sm text-slate-500 mt-1">Select a ready-to-launch website template with a custom domain or track your active orders.</p>
+          </div>
+
+          <div class="inline-flex bg-slate-200/80 p-1 rounded-xl self-start">
+            <button onclick="switchCustomerTab('browse')" id="cust-tab-browse"
+              class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition cursor-pointer">
+              <i class="fa-solid fa-store mr-1.5 text-indigo-600"></i>Browse Websites &amp; Domains
+            </button>
+            <button onclick="switchCustomerTab('myorders')" id="cust-tab-myorders"
+              class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-box-open text-amber-600"></i>
+              <span>My Orders &amp; Messages</span>
+              <span id="cust-orders-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-indigo-600 text-white font-bold">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Customer Tab 1: Browse & Buy -->
+        <div id="customer-panel-browse" class="space-y-6">
+          <!-- Search & Category Filter Bar -->
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input type="text" id="customer-search-input" oninput="renderCustomerMarketplace()"
+                placeholder="Search domain names (e.g., .in, .com, shop, clinic) or website templates..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm" />
+            </div>
+            <select id="customer-category-filter" onchange="renderCustomerMarketplace()"
+              class="px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium text-slate-700 outline-none focus:border-indigo-600">
+              <option value="ALL">All Categories</option>
+              <option value="E-Commerce">E-Commerce</option>
+              <option value="Corporate & SaaS">Corporate &amp; SaaS</option>
+              <option value="Healthcare & Clinic">Healthcare &amp; Clinic</option>
+              <option value="Portfolio & Agency">Portfolio &amp; Agency</option>
+            </select>
+          </div>
+
+          <!-- Marketplace Grid -->
+          <div id="customer-marketplace-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- Customer Tab 2: My Orders & Support Messages -->
+        <div id="customer-panel-myorders" class="hidden space-y-5">
+          <div id="customer-orders-list" class="grid grid-cols-1 gap-5"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: ADD WEBSITE & DOMAIN (ADMIN)                     -->
+  <!-- ========================================================= -->
+  <div id="modal-website" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">Add Website Package &amp; Domain</h3>
+        <button onclick="closeModal('modal-website')" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <form onsubmit="handleAddWebsite(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Website / Template Title</label>
+          <input type="text" id="web-title" required placeholder="e.g., FinEdge SaaS Landing & Dashboard"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Primary Domain Name</label>
+            <input type="text" id="web-domain" required placeholder="e.g., finedgepay.in"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Category</label>
+            <select id="web-category"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm bg-white">
+              <option value="E-Commerce">E-Commerce</option>
+              <option value="Corporate & SaaS">Corporate &amp; SaaS</option>
+              <option value="Healthcare & Clinic">Healthcare &amp; Clinic</option>
+              <option value="Portfolio & Agency">Portfolio &amp; Agency</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Website Package Price (₹)</label>
+            <input type="number" id="web-price" required min="499" placeholder="14999"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Domain Registration / Yr (₹)</label>
+            <input type="number" id="web-domain-price" required min="199" placeholder="999"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Included Features / Description</label>
+          <textarea id="web-desc" rows="2" required placeholder="Responsive UI, Free SSL Certificate, Razorpay Integration & 1-Year DNS Management"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm"></textarea>
+        </div>
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('modal-website')"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm cursor-pointer">
+            Publish Listing
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: ADD / EDIT STAFF MEMBER (ADMIN)                  -->
+  <!-- ========================================================= -->
+  <div id="modal-staff" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="modal-staff-title" class="text-lg font-bold text-slate-900">Add Staff Member</h3>
+        <button onclick="closeModal('modal-staff')" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <form onsubmit="handleSaveStaff(event)" class="p-6 space-y-4">
+        <input type="hidden" id="staff-edit-original-id" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Staff ID</label>
+            <input type="text" id="staff-form-id" required placeholder="e.g., STF-103"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Full Name</label>
+            <input type="text" id="staff-form-name" required placeholder="e.g., Neha Verma"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Role / Designation</label>
+          <input type="text" id="staff-form-role" required placeholder="e.g., Senior Domain & DNS Engineer"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Official Email (Login)</label>
+            <input type="email" id="staff-form-email" required placeholder="neha@gdeveloper.in"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Phone Number</label>
+            <input type="tel" id="staff-form-phone" required placeholder="+91 98112 33445"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Staff Login Password</label>
+          <input type="text" id="staff-form-password" required placeholder="e.g., staff123"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm font-mono" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('modal-staff')"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm cursor-pointer">
+            Save Staff Details
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: ORDER COMMUNICATION THREAD (STAFF & CUSTOMER)    -->
+  <!-- ========================================================= -->
+  <div id="modal-chat" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[88vh] fade-in">
+      <!-- Chat Header -->
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="chat-order-id" class="text-xs font-mono bg-indigo-500/30 text-indigo-200 px-2 py-0.5 rounded">ORD-000</span>
+            <h3 id="chat-domain-title" class="text-base font-bold">domain.in</h3>
+          </div>
+          <p id="chat-contact-subtitle" class="text-xs text-slate-300 mt-1">Customer contact details</p>
+        </div>
+        <button onclick="closeModal('modal-chat')" class="text-slate-400 hover:text-white p-1.5 cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Contact Quick Bar -->
+      <div id="chat-contact-bar" class="px-6 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700"></div>
+
+      <!-- Messages Thread -->
+      <div id="chat-messages-container" class="flex-1 overflow-y-auto p-5 space-y-3 bg-slate-50 min-h-[240px]"></div>
+
+      <!-- Message Composer -->
+      <form onsubmit="handleSendMessage(event)" class="p-4 bg-white border-t border-slate-200 flex gap-2">
+        <input type="text" id="chat-message-input" required placeholder="Type an update or message..."
+          class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+        <button type="submit"
+          class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer">
+          <span>Send</span>
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 4: CUSTOMER DOMAIN CHECKOUT CONFIRMATION            -->
+  <!-- ========================================================= -->
+  <div id="modal-checkout" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">Complete Domain &amp; Website Order</h3>
+        <button onclick="closeModal('modal-checkout')" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <form onsubmit="confirmCustomerPurchase(event)" class="p-6 space-y-4">
+        <input type="hidden" id="checkout-website-id" />
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Selected Package</p>
+          <h4 id="checkout-web-title" class="text-base font-bold text-slate-900 mt-0.5">Website Title</h4>
+          <p id="checkout-domain-display" class="text-sm font-mono text-indigo-700 font-semibold mt-1">domain.in</p>
+          <div class="mt-3 pt-3 border-t border-indigo-200/60 flex justify-between text-sm">
+            <span class="text-slate-600">Total Payable (Website + 1 Yr Domain):</span>
+            <span id="checkout-total-price" class="font-extrabold text-slate-900">₹0</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">
+            Custom Domain Preference (Optional)
+          </label>
+          <input type="text" id="checkout-custom-domain"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm font-mono" />
+          <p class="text-[11px] text-slate-400 mt-1">Keep the listed domain or customize your preferred domain extension.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">
+            Setup Note for Staff (Optional)
+          </label>
+          <input type="text" id="checkout-note" placeholder="e.g., Need business email setup & GST invoice"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('modal-checkout')"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit"
+            class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-lock"></i> Confirm &amp; Place Order
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * gdeveloper Application State & Persistence
+     */
+    const ADMIN_REQUIRED_ID = 'srv_123_11_gdeveloper_09';
+    const ADMIN_REQUIRED_EMAIL = 'admin@gdeveloper.in';
+
+    const STORAGE_KEYS = {
+      WEBSITES: 'gdev_websites_v2',
+      STAFF: 'gdev_staff_v2',
+      CUSTOMERS: 'gdev_customers_v2',
+      ORDERS: 'gdev_orders_v2',
+      SESSION: 'gdev_session_v2',
+    };
+
+    let currentSession = null; // { role: 'admin' | 'staff' | 'customer', user: {...} }
+    let activeChatOrderId = null;
+
+    // Default Seed Data
+    const DEFAULT_WEBSITES = [
+      {
+        id: 'WEB-101',
+        title: 'BharatMart D2C E-Commerce Store',
+        domain: 'bharatmartstore.in',
+        category: 'E-Commerce',
+        price: 18999,
+        domainPrice: 999,
+        description: 'Full-featured online storefront with UPI/Razorpay checkout, inventory sync, and mobile-first product catalog.',
+        gradient: 'from-indigo-600 to-blue-500',
+      },
+      {
+        id: 'WEB-102',
+        title: 'NexaCloud B2B SaaS Portal',
+        domain: 'nexacloudtech.com',
+        category: 'Corporate & SaaS',
+        price: 24999,
+        domainPrice: 1299,
+        description: 'High-converting SaaS marketing site with interactive pricing calculators, blog CMS, and lead capture CRM.',
+        gradient: 'from-slate-800 to-indigo-900',
+      },
+      {
+        id: 'WEB-103',
+        title: 'CarePlus Polyclinic & Diagnostics',
+        domain: 'careplusdelhi.in',
+        category: 'Healthcare & Clinic',
+        price: 12999,
+        domainPrice: 899,
+        description: 'Doctor appointment booking system, lab report download portal, and WhatsApp patient reminders.',
+        gradient: 'from-emerald-600 to-teal-500',
+      },
+      {
+        id: 'WEB-104',
+        title: 'StudioVastu Architecture & Design',
+        domain: 'studiovastu.co.in',
+        category: 'Portfolio & Agency',
+        price: 14499,
+        domainPrice: 799,
+        description: 'Minimalist visual gallery with project case studies, 3D floorplan viewer, and client consultation scheduler.',
+        gradient: 'from-amber-500 to-orange-600',
+      },
+    ];
+
+    const DEFAULT_STAFF = [
+      {
+        id: 'STF-101',
+        name: 'Rohan Kulkarni',
+        role: 'Lead Domain & Cloud Engineer',
+        email: 'rohan@gdeveloper.in',
+        phone: '+91 98201 44510',
+        password: 'staff123',
+      },
+      {
+        id: 'STF-102',
+        name: 'Priya Nair',
+        role: 'Client Onboarding & Web Specialist',
+        email: 'priya@gdeveloper.in',
+        phone: '+91 98450 77821',
+        password: 'staff123',
+      },
+    ];
+
+    const DEFAULT_CUSTOMERS = [
+      {
+        name: 'Aarav Sharma',
+        email: 'aarav.sharma@techcorp.in',
+        phone: '+91 98765 43210',
+        password: 'customer123',
+      },
+    ];
+
+    const DEFAULT_ORDERS = [
+      {
+        id: 'ORD-5001',
+        websiteId: 'WEB-101',
+        websiteTitle: 'BharatMart D2C E-Commerce Store',
+        domain: 'bharatmartstore.in',
+        totalAmount: 19998,
+        customerName: 'Aarav Sharma',
+        customerEmail: 'aarav.sharma@techcorp.in',
+        customerPhone: '+91 98765 43210',
+        status: 'In Progress',
+        createdAt: '02 Dec 2026, 04:15 PM',
+        messages: [
+          {
+            senderRole: 'customer',
+            senderName: 'Aarav Sharma',
+            text: 'Hi team, I just purchased bharatmartstore.in. Please enable SSL and connect our Razorpay merchant ID.',
+            timestamp: '02 Dec, 04:16 PM',
+          },
+          {
+            senderRole: 'staff',
+            senderName: 'Rohan Kulkarni (Staff)',
+            text: 'Hello Aarav! Your domain bharatmartstore.in is registered. We are configuring DNS and SSL right now.',
+            timestamp: '02 Dec, 04:40 PM',
+          },
+        ],
+      },
+    ];
+
+    /**
+     * Initialize Application Storage & Render
+     */
+    function initApp() {
+      if (!localStorage.getItem(STORAGE_KEYS.WEBSITES)) {
+        localStorage.setItem(STORAGE_KEYS.WEBSITES, JSON.stringify(DEFAULT_WEBSITES));
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.STAFF)) {
+        localStorage.setItem(STORAGE_KEYS.STAFF, JSON.stringify(DEFAULT_STAFF));
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.CUSTOMERS)) {
+        localStorage.setItem(STORAGE_KEYS.CUSTOMERS, JSON.stringify(DEFAULT_CUSTOMERS));
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.ORDERS)) {
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(DEFAULT_ORDERS));
+      }
+
+      renderStaffQuickLoginPills();
+
+      // Restore active session if exists
+      const savedSession = localStorage.getItem(STORAGE_KEYS.SESSION);
+      if (savedSession) {
+        try {
+          currentSession = JSON.parse(savedSession);
+          enterWorkspace();
+        } catch (e) {
+          localStorage.removeItem(STORAGE_KEYS.SESSION);
+        }
+      }
+    }
+
+    // Storage Getters & Setters
+    function getWebsites() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.WEBSITES) || '[]');
+    }
+    function saveWebsites(list) {
+      localStorage.setItem(STORAGE_KEYS.WEBSITES, JSON.stringify(list));
+    }
+
+    function getStaff() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.STAFF) || '[]');
+    }
+    function saveStaff(list) {
+      localStorage.setItem(STORAGE_KEYS.STAFF, JSON.stringify(list));
+      renderStaffQuickLoginPills();
+    }
+
+    function getCustomers() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOMERS) || '[]');
+    }
+    function saveCustomers(list) {
+      localStorage.setItem(STORAGE_KEYS.CUSTOMERS, JSON.stringify(list));
+    }
+
+    function getOrders() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+    }
+    function saveOrders(list) {
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(list));
+    }
+
+    /**
+     * Currency Formatter (Indian Rupee)
+     */
+    function formatINR(num) {
+      return '₹' + Number(num).toLocaleString('en-IN');
+    }
+
+    /**
+     * Password Show/Hide Toggle
+     */
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash text-sm';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-regular fa-eye text-sm';
+      }
+    }
+
+    /**
+     * Toast Notification Utility
+     */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const styles = {
+        success: 'bg-slate-900 text-white border-l-4 border-emerald-500',
+        error: 'bg-rose-950 text-white border-l-4 border-rose-500',
+        info: 'bg-indigo-950 text-white border-l-4 border-indigo-400',
+      };
+
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        info: 'fa-circle-info text-indigo-400',
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-xl shadow-xl text-sm font-medium toast-enter ${styles[type] || styles.success}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.success} text-base shrink-0"></i>
+        <span class="flex-1">${escapeHTML(message)}</span>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(100%)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 3200);
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * =========================================================
+     * AUTHENTICATION & ROLE SWITCHING (EMAIL & ID SUPPORT)
+     * =========================================================
+     */
+    function switchLoginRole(role) {
+      const panels = {
+        customer: document.getElementById('panel-auth-customer'),
+        staff: document.getElementById('form-staff'),
+        admin: document.getElementById('form-admin'),
+      };
+
+      ['customer', 'staff', 'admin'].forEach((r) => {
+        const tab = document.getElementById(`tab-${r}`);
+        if (r === role) {
+          tab.className = 'role-tab py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-white text-indigo-600 shadow-sm cursor-pointer';
+          panels[r].classList.remove('hidden');
+        } else {
+          tab.className = 'role-tab py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer';
+          panels[r].classList.add('hidden');
+        }
+      });
+    }
+
+    function switchCustomerAuthMode(mode) {
+      const signinTab = document.getElementById('cust-auth-tab-signin');
+      const signupTab = document.getElementById('cust-auth-tab-signup');
+      const signinForm = document.getElementById('form-customer-signin');
+      const signupForm = document.getElementById('form-customer-signup');
+
+      if (mode === 'signin') {
+        signinTab.className = 'flex-1 pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-indigo-600 text-indigo-600 transition cursor-pointer';
+        signupTab.className = 'flex-1 pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition cursor-pointer';
+        signinForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+      } else {
+        signupTab.className = 'flex-1 pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-indigo-600 text-indigo-600 transition cursor-pointer';
+        signinTab.className = 'flex-1 pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition cursor-pointer';
+        signupForm.classList.remove('hidden');
+        signinForm.classList.add('hidden');
+      }
+    }
+
+    function autofillAdmin() {
+      document.getElementById('admin-userid').value = ADMIN_REQUIRED_EMAIL;
+      document.getElementById('admin-password').value = 'admin123';
+      showToast('Admin Email credentials filled!', 'info');
+    }
+
+    function renderStaffQuickLoginPills() {
+      const container = document.getElementById('staff-quick-list');
+      if (!container) return;
+      const staffList = getStaff();
+      if (staffList.length === 0) {
+        container.innerHTML = `<span class="text-xs text-slate-400">No staff accounts found. Login as Admin to add staff.</span>`;
+        return;
+      }
+      container.innerHTML = staffList
+        .map(
+          (s) => `
+        <button type="button" onclick="quickFillStaff('${escapeHTML(s.email)}', '${escapeHTML(s.password || 'staff123')}')"
+          class="text-xs bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">
+          ${escapeHTML(s.name)} (${escapeHTML(s.email)})
+        </button>
+      `
+        )
+        .join('');
+    }
+
+    function quickFillStaff(email, pwd) {
+      document.getElementById('staff-identifier').value = email;
+      document.getElementById('staff-password').value = pwd;
+      showToast(`Filled staff email: ${email}`, 'info');
+    }
+
+    function autofillCustomerLogin() {
+      document.getElementById('cust-login-email').value = 'aarav.sharma@techcorp.in';
+      document.getElementById('cust-login-password').value = 'customer123';
+      showToast('Demo customer email & password filled!', 'info');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('admin-userid').value.trim();
+      const password = document.getElementById('admin-password').value.trim();
+
+      const isValidId = identifier === ADMIN_REQUIRED_ID;
+      const isValidEmail = identifier.toLowerCase() === ADMIN_REQUIRED_EMAIL;
+
+      if (!isValidId && !isValidEmail) {
+        showToast(`Invalid Admin Email or ID! Use "${ADMIN_REQUIRED_EMAIL}" or "${ADMIN_REQUIRED_ID}"`, 'error');
+        return;
+      }
+      if (!password) {
+        showToast('Please enter the Admin password.', 'error');
+        return;
+      }
+
+      currentSession = {
+        role: 'admin',
+        user: {
+          id: ADMIN_REQUIRED_ID,
+          email: ADMIN_REQUIRED_EMAIL,
+          name: 'System Administrator',
+          meta: `${ADMIN_REQUIRED_EMAIL} • ${ADMIN_REQUIRED_ID}`,
+        },
+      };
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentSession));
+      showToast('Welcome back, gdeveloper Admin!');
+      enterWorkspace();
+    }
+
+    function handleStaffLogin(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('staff-identifier').value.trim().toLowerCase();
+      const password = document.getElementById('staff-password').value.trim();
+      const staffList = getStaff();
+
+      const matchedStaff = staffList.find(
+        (s) => s.id.toLowerCase() === identifier || s.email.toLowerCase() === identifier
+      );
+
+      if (!matchedStaff) {
+        showToast('Staff Email or ID not recognized. Ask Admin to register your account.', 'error');
+        return;
+      }
+
+      const expectedPassword = matchedStaff.password || 'staff123';
+      if (password !== expectedPassword) {
+        showToast('Incorrect staff password. Please try again.', 'error');
+        return;
+      }
+
+      currentSession = {
+        role: 'staff',
+        user: {
+          id: matchedStaff.id,
+          name: matchedStaff.name,
+          email: matchedStaff.email,
+          roleTitle: matchedStaff.role,
+          meta: `${matchedStaff.email} (${matchedStaff.id})`,
+        },
+      };
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentSession));
+      showToast(`Signed in as ${matchedStaff.name}`);
+      enterWorkspace();
+    }
+
+    function handleCustomerEmailLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('cust-login-email').value.trim().toLowerCase();
+      const password = document.getElementById('cust-login-password').value.trim();
+
+      const customers = getCustomers();
+      const matched = customers.find((c) => c.email.toLowerCase() === email);
+
+      if (!matched) {
+        showToast('No account found with this email. Please create an account first.', 'error');
+        return;
+      }
+
+      if (matched.password !== password) {
+        showToast('Incorrect password. Please check your credentials.', 'error');
+        return;
+      }
+
+      currentSession = {
+        role: 'customer',
+        user: {
+          name: matched.name,
+          email: matched.email,
+          phone: matched.phone,
+          meta: matched.email,
+        },
+      };
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentSession));
+      showToast(`Welcome back, ${matched.name}!`);
+      enterWorkspace();
+    }
+
+    function handleCustomerSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-reg-name').value.trim();
+      const email = document.getElementById('cust-reg-email').value.trim().toLowerCase();
+      const phone = document.getElementById('cust-reg-phone').value.trim();
+      const password = document.getElementById('cust-reg-password').value.trim();
+
+      if (!name || !email || !phone || !password) {
+        showToast('Please fill out all registration fields.', 'error');
+        return;
+      }
+
+      const customers = getCustomers();
+      if (customers.some((c) => c.email.toLowerCase() === email)) {
+        showToast('An account with this email already exists. Please sign in.', 'error');
+        switchCustomerAuthMode('signin');
+        document.getElementById('cust-login-email').value = email;
+        return;
+      }
+
+      const newCustomer = { name, email, phone, password };
+      customers.push(newCustomer);
+      saveCustomers(customers);
+
+      currentSession = {
+        role: 'customer',
+        user: {
+          name,
+          email,
+          phone,
+          meta: email,
+        },
+      };
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentSession));
+      showToast(`Account created! Welcome to gdeveloper, ${name}!`);
+      enterWorkspace();
+    }
+
+    function enterWorkspace() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('workspace-shell').classList.remove('hidden');
+
+      // Update Top Navbar
+      const badge = document.getElementById('nav-role-badge');
+      document.getElementById('nav-user-name').textContent = currentSession.user.name;
+      document.getElementById('nav-user-meta').textContent = currentSession.user.meta;
+
+      // Hide all portals first
+      document.getElementById('admin-portal').classList.add('hidden');
+      document.getElementById('staff-portal').classList.add('hidden');
+      document.getElementById('customer-portal').classList.add('hidden');
+
+      if (currentSession.role === 'admin') {
+        badge.textContent = 'Admin';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-indigo-100 text-indigo-700';
+        document.getElementById('admin-portal').classList.remove('hidden');
+        renderAdminDashboard();
+      } else if (currentSession.role === 'staff') {
+        badge.textContent = 'Staff';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-700';
+        document.getElementById('staff-portal').classList.remove('hidden');
+        renderStaffOrders();
+      } else if (currentSession.role === 'customer') {
+        badge.textContent = 'Customer';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-100 text-amber-800';
+        document.getElementById('customer-portal').classList.remove('hidden');
+        renderCustomerMarketplace();
+        renderCustomerOrders();
+      }
+    }
+
+    function logout() {
+      currentSession = null;
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      document.getElementById('workspace-shell').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      renderStaffQuickLoginPills();
+      showToast('Signed out. Select a portal to log back in.', 'info');
+    }
+
+    function resetDemoData() {
+      localStorage.setItem(STORAGE_KEYS.WEBSITES, JSON.stringify(DEFAULT_WEBSITES));
+      localStorage.setItem(STORAGE_KEYS.STAFF, JSON.stringify(DEFAULT_STAFF));
+      localStorage.setItem(STORAGE_KEYS.CUSTOMERS, JSON.stringify(DEFAULT_CUSTOMERS));
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(DEFAULT_ORDERS));
+      renderStaffQuickLoginPills();
+      showToast('Demo database restored to defaults!', 'info');
+    }
+
+    /**
+     * =========================================================
+     * ADMIN PORTAL LOGIC
+     * =========================================================
+     */
+    function switchAdminTab(tabName) {
+      ['websites', 'staff', 'orders'].forEach((t) => {
+        const btn = document.getElementById(`admin-subtab-${t}`);
+        const panel = document.getElementById(`admin-panel-${t}`);
+        if (t === tabName) {
+          btn.className = 'admin-subtab pb-3 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap cursor-pointer';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'admin-subtab pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap cursor-pointer';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function renderAdminDashboard() {
+      const websites = getWebsites();
+      const staff = getStaff();
+      const orders = getOrders();
+
+      // Calculate KPIs
+      const totalRevenue = orders.reduce((sum, o) => sum + Number(o.totalAmount || 0), 0);
+      const activeOrders = orders.filter((o) => o.status !== 'Completed').length;
+
+      document.getElementById('stat-total-websites').textContent = websites.length;
+      document.getElementById('stat-total-orders').textContent = orders.length;
+      document.getElementById('stat-active-orders-sub').textContent = `${activeOrders} active in pipeline`;
+      document.getElementById('stat-total-staff').textContent = staff.length;
+      document.getElementById('stat-total-revenue').textContent = formatINR(totalRevenue);
+
+      // Render Websites Grid
+      const webGrid = document.getElementById('admin-websites-grid');
+      if (websites.length === 0) {
+        webGrid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center">
+            <p class="text-slate-500 font-medium">No websites or domains listed yet. Click "Add Website & Domain" to create one.</p>
+          </div>`;
+      } else {
+        webGrid.innerHTML = websites
+          .map(
+            (w) => `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="h-24 bg-gradient-to-r ${w.gradient || 'from-indigo-600 to-purple-600'} p-4 flex items-start justify-between text-white">
+                <span class="px-2.5 py-1 rounded-lg bg-black/25 backdrop-blur-xs text-xs font-semibold">${escapeHTML(w.category)}</span>
+                <button onclick="deleteWebsite('${w.id}')" title="Delete Listing"
+                  class="w-8 h-8 rounded-lg bg-white/20 hover:bg-rose-600 text-white flex items-center justify-center transition cursor-pointer">
+                  <i class="fa-solid fa-trash-can text-xs"></i>
+                </button>
+              </div>
+              <div class="p-5">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 font-mono text-xs font-semibold mb-2">
+                  <i class="fa-solid fa-globe text-[11px]"></i> ${escapeHTML(w.domain)}
+                </div>
+                <h3 class="text-base font-bold text-slate-900">${escapeHTML(w.title)}</h3>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${escapeHTML(w.description)}</p>
+              </div>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] text-slate-400 block">Package + Domain/yr</span>
+                <span class="text-sm font-extrabold text-slate-900">${formatINR(w.price)} <span class="text-xs font-medium text-slate-500">+ ${formatINR(w.domainPrice)}/yr</span></span>
+              </div>
+              <span class="text-xs font-mono text-slate-400">${escapeHTML(w.id)}</span>
+            </div>
+          </div>
+        `
+          )
+          .join('');
+      }
+
+      // Render Staff Table
+      const staffTbody = document.getElementById('admin-staff-tbody');
+      if (staff.length === 0) {
+        staffTbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">No staff members added yet.</td></tr>`;
+      } else {
+        staffTbody.innerHTML = staff
+          .map(
+            (s) => `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3.5 px-6 font-mono text-xs font-bold text-indigo-600">${escapeHTML(s.id)}</td>
+            <td class="py-3.5 px-6">
+              <p class="font-semibold text-slate-900">${escapeHTML(s.name)}</p>
+              <p class="text-xs text-slate-500">${escapeHTML(s.role)}</p>
+            </td>
+            <td class="py-3.5 px-6">
+              <p class="text-xs text-slate-700 font-medium"><i class="fa-regular fa-envelope mr-1.5 text-slate-400"></i>${escapeHTML(s.email)}</p>
+              <p class="text-xs text-slate-500 mt-0.5"><i class="fa-solid fa-phone mr-1.5 text-slate-400"></i>${escapeHTML(s.phone)} • <span class="font-mono text-slate-400">Pwd: ${escapeHTML(s.password || 'staff123')}</span></p>
+            </td>
+            <td class="py-3.5 px-6 text-right space-x-1.5">
+              <button onclick="openStaffModal('${escapeHTML(s.id)}')"
+                class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 text-xs font-semibold transition cursor-pointer">
+                <i class="fa-solid fa-pen-to-square mr-1"></i>Edit
+              </button>
+              <button onclick="deleteStaff('${escapeHTML(s.id)}')"
+                class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-semibold transition cursor-pointer">
+                <i class="fa-solid fa-trash mr-1"></i>Delete
+              </button>
+            </td>
+          </tr>
+        `
+          )
+          .join('');
+      }
+
+      // Render Admin All Orders Table
+      const ordersTbody = document.getElementById('admin-orders-tbody');
+      if (orders.length === 0) {
+        ordersTbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">No customer orders placed yet.</td></tr>`;
+      } else {
+        ordersTbody.innerHTML = orders
+          .map(
+            (o) => `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3.5 px-6 font-mono text-xs font-bold text-slate-700">${escapeHTML(o.id)}</td>
+            <td class="py-3.5 px-6">
+              <p class="font-semibold text-slate-900">${escapeHTML(o.customerName)}</p>
+              <p class="text-xs text-slate-500">${escapeHTML(o.customerEmail)}</p>
+            </td>
+            <td class="py-3.5 px-6">
+              <p class="font-mono text-xs font-bold text-indigo-600">${escapeHTML(o.domain)}</p>
+              <p class="text-xs text-slate-500">${escapeHTML(o.websiteTitle)}</p>
+            </td>
+            <td class="py-3.5 px-6 font-bold text-slate-900">${formatINR(o.totalAmount)}</td>
+            <td class="py-3.5 px-6">${getStatusBadgeHTML(o.status)}</td>
+            <td class="py-3.5 px-6 text-xs text-slate-500">${escapeHTML(o.createdAt)}</td>
+          </tr>
+        `
+          )
+          .join('');
+      }
+    }
+
+    // Add Website Modal Handlers
+    function openWebsiteModal() {
+      document.getElementById('web-title').value = '';
+      document.getElementById('web-domain').value = '';
+      document.getElementById('web-price').value = '';
+      document.getElementById('web-domain-price').value = '999';
+      document.getElementById('web-desc').value = '';
+      openModal('modal-website');
+    }
+
+    function handleAddWebsite(e) {
+      e.preventDefault();
+      const gradients = [
+        'from-indigo-600 to-violet-600',
+        'from-emerald-600 to-cyan-600',
+        'from-slate-800 to-slate-700',
+        'from-rose-600 to-orange-500',
+      ];
+      const websites = getWebsites();
+      const newWeb = {
+        id: 'WEB-' + Math.floor(105 + Math.random() * 890),
+        title: document.getElementById('web-title').value.trim(),
+        domain: document.getElementById('web-domain').value.trim().toLowerCase(),
+        category: document.getElementById('web-category').value,
+        price: Number(document.getElementById('web-price').value),
+        domainPrice: Number(document.getElementById('web-domain-price').value),
+        description: document.getElementById('web-desc').value.trim(),
+        gradient: gradients[websites.length % gradients.length],
+      };
+
+      websites.unshift(newWeb);
+      saveWebsites(websites);
+      closeModal('modal-website');
+      renderAdminDashboard();
+      showToast(`Published "${newWeb.domain}" to marketplace!`);
+    }
+
+    function deleteWebsite(id) {
+      const updated = getWebsites().filter((w) => w.id !== id);
+      saveWebsites(updated);
+      renderAdminDashboard();
+      showToast('Website & domain listing removed.', 'info');
+    }
+
+    // Staff CRUD Handlers
+    function openStaffModal(editStaffId = null) {
+      const titleEl = document.getElementById('modal-staff-title');
+      const origInput = document.getElementById('staff-edit-original-id');
+      const idInput = document.getElementById('staff-form-id');
+      const nameInput = document.getElementById('staff-form-name');
+      const roleInput = document.getElementById('staff-form-role');
+      const emailInput = document.getElementById('staff-form-email');
+      const phoneInput = document.getElementById('staff-form-phone');
+      const pwdInput = document.getElementById('staff-form-password');
+
+      if (editStaffId) {
+        const staff = getStaff().find((s) => s.id === editStaffId);
+        if (!staff) return;
+        titleEl.textContent = 'Edit Staff Details';
+        origInput.value = staff.id;
+        idInput.value = staff.id;
+        nameInput.value = staff.name;
+        roleInput.value = staff.role;
+        emailInput.value = staff.email;
+        phoneInput.value = staff.phone;
+        pwdInput.value = staff.password || 'staff123';
+      } else {
+        titleEl.textContent = 'Add New Staff Member';
+        origInput.value = '';
+        idInput.value = 'STF-' + Math.floor(103 + Math.random() * 890);
+        nameInput.value = '';
+        roleInput.value = '';
+        emailInput.value = '';
+        phoneInput.value = '';
+        pwdInput.value = 'staff123';
+      }
+
+      openModal('modal-staff');
+    }
+
+    function handleSaveStaff(e) {
+      e.preventDefault();
+      const origId = document.getElementById('staff-edit-original-id').value;
+      const newId = document.getElementById('staff-form-id').value.trim();
+      const name = document.getElementById('staff-form-name').value.trim();
+      const role = document.getElementById('staff-form-role').value.trim();
+      const email = document.getElementById('staff-form-email').value.trim().toLowerCase();
+      const phone = document.getElementById('staff-form-phone').value.trim();
+      const password = document.getElementById('staff-form-password').value.trim() || 'staff123';
+
+      let staffList = getStaff();
+
+      if (origId) {
+        staffList = staffList.map((s) =>
+          s.id === origId ? { id: newId, name, role, email, phone, password } : s
+        );
+        showToast(`Updated staff details for ${name}`);
+      } else {
+        if (staffList.some((s) => s.id.toLowerCase() === newId.toLowerCase() || s.email.toLowerCase() === email)) {
+          showToast('Staff ID or Email already exists. Use unique credentials.', 'error');
+          return;
+        }
+        staffList.push({ id: newId, name, role, email, phone, password });
+        showToast(`Added ${name} (${email}) to staff roster!`);
+      }
+
+      saveStaff(staffList);
+      closeModal('modal-staff');
+      renderAdminDashboard();
+    }
+
+    function deleteStaff(staffId) {
+      const updated = getStaff().filter((s) => s.id !== staffId);
+      saveStaff(updated);
+      renderAdminDashboard();
+      showToast('Staff member deleted.', 'info');
+    }
+
+    /**
+     * =========================================================
+     * CUSTOMER PORTAL LOGIC
+     * =========================================================
+     */
+    function switchCustomerTab(tab) {
+      const browseBtn = document.getElementById('cust-tab-browse');
+      const ordersBtn = document.getElementById('cust-tab-myorders');
+      const browsePanel = document.getElementById('customer-panel-browse');
+      const ordersPanel = document.getElementById('customer-panel-myorders');
+
+      if (tab === 'browse') {
+        browseBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition cursor-pointer';
+        ordersBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 cursor-pointer';
+        browsePanel.classList.remove('hidden');
+        ordersPanel.classList.add('hidden');
+        renderCustomerMarketplace();
+      } else {
+        ordersBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition flex items-center gap-1.5 cursor-pointer';
+        browseBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        ordersPanel.classList.remove('hidden');
+        browsePanel.classList.add('hidden');
+        renderCustomerOrders();
+      }
+    }
+
+    function renderCustomerMarketplace() {
+      const search = (document.getElementById('customer-search-input')?.value || '').toLowerCase();
+      const cat = document.getElementById('customer-category-filter')?.value || 'ALL';
+      const websites = getWebsites();
+
+      const filtered = websites.filter((w) => {
+        const matchesCat = cat === 'ALL' || w.category === cat;
+        const matchesSearch =
+          w.title.toLowerCase().includes(search) ||
+          w.domain.toLowerCase().includes(search) ||
+          w.description.toLowerCase().includes(search);
+        return matchesCat && matchesSearch;
+      });
+
+      const grid = document.getElementById('customer-marketplace-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center">
+            <i class="fa-solid fa-globe text-3xl text-slate-300 mb-2"></i>
+            <p class="text-slate-600 font-semibold">No matching websites or domains found</p>
+            <p class="text-xs text-slate-400 mt-1">Try clearing your search filter.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((w) => {
+          const total = Number(w.price) + Number(w.domainPrice);
+          return `
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between overflow-hidden group">
+            <div>
+              <div class="h-28 bg-gradient-to-r ${w.gradient || 'from-indigo-600 to-blue-600'} p-5 flex flex-col justify-between text-white relative">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-[11px] font-semibold">
+                    ${escapeHTML(w.category)}
+                  </span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-400/20 text-emerald-100 text-[11px] font-semibold">
+                    <i class="fa-solid fa-circle-check mr-1"></i>Domain Available
+                  </span>
+                </div>
+                <p class="font-mono text-base sm:text-lg font-bold tracking-tight truncate">${escapeHTML(w.domain)}</p>
+              </div>
+
+              <div class="p-5">
+                <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition">${escapeHTML(w.title)}</h3>
+                <p class="text-xs text-slate-500 mt-2 leading-relaxed">${escapeHTML(w.description)}</p>
+
+                <div class="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-xs">
+                  <div class="flex justify-between text-slate-600">
+                    <span>Website Setup &amp; Hosting:</span>
+                    <span class="font-semibold text-slate-900">${formatINR(w.price)}</span>
+                  </div>
+                  <div class="flex justify-between text-slate-600">
+                    <span>Domain (${escapeHTML(w.domain)} / 1 yr):</span>
+                    <span class="font-semibold text-slate-900">${formatINR(w.domainPrice)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 pt-0">
+              <button onclick="openCheckoutModal('${w.id}')"
+                class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-semibold transition flex items-center justify-between cursor-pointer">
+                <span>Buy Domain &amp; Website</span>
+                <span class="font-extrabold">${formatINR(total)}</span>
+              </button>
+            </div>
+          </div>
+        `;
+        })
+        .join('');
+    }
+
+    function openCheckoutModal(websiteId) {
+      const web = getWebsites().find((w) => w.id === websiteId);
+      if (!web) return;
+      const total = Number(web.price) + Number(web.domainPrice);
+
+      document.getElementById('checkout-website-id').value = web.id;
+      document.getElementById('checkout-web-title').textContent = web.title;
+      document.getElementById('checkout-domain-display').textContent = web.domain;
+      document.getElementById('checkout-total-price').textContent = formatINR(total);
+      document.getElementById('checkout-custom-domain').value = web.domain;
+      document.getElementById('checkout-note').value = '';
+
+      openModal('modal-checkout');
+    }
+
+    function confirmCustomerPurchase(e) {
+      e.preventDefault();
+      const webId = document.getElementById('checkout-website-id').value;
+      const web = getWebsites().find((w) => w.id === webId);
+      if (!web) return;
+
+      const chosenDomain =
+        document.getElementById('checkout-custom-domain').value.trim().toLowerCase() || web.domain;
+      const note = document.getElementById('checkout-note').value.trim();
+      const totalAmount = Number(web.price) + Number(web.domainPrice);
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      }) + ', ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+      const newOrder = {
+        id: 'ORD-' + Math.floor(5002 + Math.random() * 4900),
+        websiteId: web.id,
+        websiteTitle: web.title,
+        domain: chosenDomain,
+        totalAmount,
+        customerName: currentSession.user.name,
+        customerEmail: currentSession.user.email,
+        customerPhone: currentSession.user.phone,
+        status: 'Pending',
+        createdAt: dateStr,
+        messages: [
+          {
+            senderRole: 'customer',
+            senderName: currentSession.user.name,
+            text: note
+              ? `Order placed for ${chosenDomain}. Customer Note: ${note}`
+              : `Order placed for ${chosenDomain} (${web.title}). Ready for domain provisioning.`,
+            timestamp: dateStr,
+          },
+        ],
+      };
+
+      const orders = getOrders();
+      orders.unshift(newOrder);
+      saveOrders(orders);
+
+      closeModal('modal-checkout');
+      renderCustomerOrders();
+      switchCustomerTab('myorders');
+      showToast(`Order ${newOrder.id} placed for ${chosenDomain}!`);
+    }
+
+    function renderCustomerOrders() {
+      const orders = getOrders().filter(
+        (o) => o.customerEmail.toLowerCase() === currentSession.user.email.toLowerCase()
+      );
+      document.getElementById('cust-orders-badge').textContent = orders.length;
+
+      const container = document.getElementById('customer-orders-list');
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center">
+            <p class="text-slate-600 font-semibold">You haven't purchased any domains yet.</p>
+            <button onclick="switchCustomerTab('browse')"
+              class="mt-3 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 cursor-pointer">
+              Explore Domains &amp; Websites
+            </button>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = orders
+        .map((o) => {
+          const lastMsg = o.messages[o.messages.length - 1];
+          return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHTML(o.id)}</span>
+                ${getStatusBadgeHTML(o.status)}
+                <span class="text-xs text-slate-400">Ordered on ${escapeHTML(o.createdAt)}</span>
+              </div>
+              <h3 class="text-lg font-extrabold font-mono text-indigo-600">${escapeHTML(o.domain)}</h3>
+              <p class="text-sm font-medium text-slate-700">${escapeHTML(o.websiteTitle)} • <span class="font-bold text-slate-900">${formatINR(o.totalAmount)}</span></p>
+              ${
+                lastMsg
+                  ? `<div class="mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600">
+                      <span class="font-semibold text-slate-800">${escapeHTML(lastMsg.senderName)}:</span> "${escapeHTML(lastMsg.text)}"
+                    </div>`
+                  : ''
+              }
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              <button onclick="openOrderChat('${o.id}')"
+                class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-comments"></i>
+                <span>Messages (${o.messages.length})</span>
+              </button>
+            </div>
+          </div>
+        `;
+        })
+        .join('');
+    }
+
+    /**
+     * =========================================================
+     * STAFF PORTAL LOGIC
+     * =========================================================
+     */
+    function renderStaffOrders() {
+      const orders = getOrders();
+      const filter = document.getElementById('staff-status-filter')?.value || 'ALL';
+
+      // Stats
+      document.getElementById('staff-stat-total').textContent = orders.length;
+      document.getElementById('staff-stat-pending').textContent = orders.filter((o) => o.status === 'Pending').length;
+      document.getElementById('staff-stat-progress').textContent = orders.filter(
+        (o) => o.status === 'In Progress' || o.status === 'Domain Configured'
+      ).length;
+      document.getElementById('staff-stat-completed').textContent = orders.filter((o) => o.status === 'Completed').length;
+
+      const filtered = filter === 'ALL' ? orders : orders.filter((o) => o.status === filter);
+      const container = document.getElementById('staff-orders-list');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">
+            No customer orders found under this filter.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(
+          (o) => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="space-y-2 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-100 text-slate-800">${escapeHTML(o.id)}</span>
+              ${getStatusBadgeHTML(o.status)}
+              <span class="text-xs text-slate-400">${escapeHTML(o.createdAt)}</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+              <h3 class="text-lg font-extrabold font-mono text-indigo-600">${escapeHTML(o.domain)}</h3>
+              <span class="text-sm font-semibold text-slate-700">(${escapeHTML(o.websiteTitle)} — ${formatINR(o.totalAmount)})</span>
+            </div>
+
+            <!-- Customer Contact Card -->
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-600 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/70">
+              <span><i class="fa-solid fa-user text-slate-400 mr-1.5"></i><strong>${escapeHTML(o.customerName)}</strong></span>
+              <span><i class="fa-solid fa-envelope text-slate-400 mr-1.5"></i>${escapeHTML(o.customerEmail)}</span>
+              <span><i class="fa-solid fa-phone text-slate-400 mr-1.5"></i>${escapeHTML(o.customerPhone)}</span>
+            </div>
+          </div>
+
+          <!-- Staff Actions: Status Update & Contact Customer -->
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Order Status</label>
+              <select onchange="updateOrderStatus('${o.id}', this.value)"
+                class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800 outline-none focus:border-emerald-600 cursor-pointer">
+                <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option value="In Progress" ${o.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                <option value="Domain Configured" ${o.status === 'Domain Configured' ? 'selected' : ''}>Domain Configured</option>
+                <option value="Completed" ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
+              </select>
+            </div>
+
+            <div class="self-end">
+              <button onclick="openOrderChat('${o.id}')"
+                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Contact Customer (${o.messages.length})</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const orders = getOrders();
+      const idx = orders.findIndex((o) => o.id === orderId);
+      if (idx === -1) return;
+
+      orders[idx].status = newStatus;
+      const now = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      orders[idx].messages.push({
+        senderRole: 'staff',
+        senderName: `${currentSession.user.name} (Staff)`,
+        text: `Status updated to "${newStatus}".`,
+        timestamp: `Today, ${now}`,
+      });
+
+      saveOrders(orders);
+      renderStaffOrders();
+      showToast(`Order ${orderId} marked as ${newStatus}`);
+    }
+
+    /**
+     * =========================================================
+     * SHARED ORDER MESSAGING / SUPPORT THREAD (STAFF & CUSTOMER)
+     * =========================================================
+     */
+    function openOrderChat(orderId) {
+      activeChatOrderId = orderId;
+      const order = getOrders().find((o) => o.id === orderId);
+      if (!order) return;
+
+      document.getElementById('chat-order-id').textContent = order.id;
+      document.getElementById('chat-domain-title').textContent = order.domain;
+      document.getElementById('chat-contact-subtitle').textContent = `${order.websiteTitle} • Status: ${order.status}`;
+
+      document.getElementById('chat-contact-bar').innerHTML = `
+        <span><strong>Client:</strong> ${escapeHTML(order.customerName)}</span>
+        <span><i class="fa-solid fa-envelope mr-1 text-slate-400"></i>${escapeHTML(order.customerEmail)}</span>
+        <span><i class="fa-solid fa-phone mr-1 text-slate-400"></i>${escapeHTML(order.customerPhone)}</span>
+      `;
+
+      renderChatMessages(order);
+      openModal('modal-chat');
+    }
+
+    function renderChatMessages(order) {
+      const container = document.getElementById('chat-messages-container');
+      if (!order.messages || order.messages.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">No messages yet. Start the conversation below.</p>`;
+        return;
+      }
+
+      container.innerHTML = order.messages
+        .map((m) => {
+          const isMe = m.senderRole === currentSession.role;
+          return `
+          <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+            <span class="text-[11px] text-slate-400 mb-1 px-1">${escapeHTML(m.senderName)} • ${escapeHTML(m.timestamp)}</span>
+            <div class="max-w-[82%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed ${
+              isMe
+                ? 'bg-indigo-600 text-white rounded-br-xs'
+                : 'bg-white border border-slate-200 text-slate-800 rounded-bl-xs shadow-2xs'
+            }">
+              ${escapeHTML(m.text)}
+            </div>
+          </div>
+        `;
+        })
+        .join('');
+
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function handleSendMessage(e) {
+      e.preventDefault();
+      if (!activeChatOrderId) return;
+
+      const input = document.getElementById('chat-message-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const orders = getOrders();
+      const idx = orders.findIndex((o) => o.id === activeChatOrderId);
+      if (idx === -1) return;
+
+      const now = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      const senderLabel =
+        currentSession.role === 'staff'
+          ? `${currentSession.user.name} (Staff)`
+          : currentSession.user.name;
+
+      orders[idx].messages.push({
+        senderRole: currentSession.role,
+        senderName: senderLabel,
+        text,
+        timestamp: `Today, ${now}`,
+      });
+
+      saveOrders(orders);
+      input.value = '';
+      renderChatMessages(orders[idx]);
+
+      if (currentSession.role === 'staff') {
+        renderStaffOrders();
+      } else {
+        renderCustomerOrders();
+      }
+      showToast('Message sent!');
+    }
+
+    /**
+     * Status Pill Helper
+     */
+    function getStatusBadgeHTML(status) {
+      const map = {
+        Pending: 'bg-amber-100 text-amber-800',
+        'In Progress': 'bg-indigo-100 text-indigo-700',
+        'Domain Configured': 'bg-cyan-100 text-cyan-800',
+        Completed: 'bg-emerald-100 text-emerald-700',
+      };
+      const cls = map[status] || 'bg-slate-100 text-slate-700';
+      return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${cls}">${escapeHTML(status)}</span>`;
+    }
+
+    /**
+     * Modal Helpers
+     */
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    // Boot Application on Load
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
